@@ -1,0 +1,24 @@
+"""Warehouse robot coordinator."""
+LAYOUT = ["..............",
+          ".##.##.##.##..",
+          ".##.##.##.##..",
+          "..............",
+          ".##.##.##.##..",
+          ".##.##.##.##..",
+          "..............",
+          ".##.##.##.##..",
+          "..............",
+          "1...2....3...4"]
+H, W = len(LAYOUT), len(LAYOUT[0])
+MOVES = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+FULL, SLIP = 120, 0.1
+
+def free(grid, c):
+    return 0 <= c[0] < H and 0 <= c[1] < W and grid[c[0]][c[1]] not in "#X"
+
+def move(grid, c, d):
+    n = (c[0] + d[0], c[1] + d[1])
+    return n if free(grid, n) else c
+
+def sides(d):
+    return [(d[1], d[0]), (-d[1], -d[0])]
